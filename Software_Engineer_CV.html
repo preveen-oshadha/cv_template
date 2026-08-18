@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alexander Wright - Software Engineer Resume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Liberation+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Liberation Sans", "Arial", sans-serif;
+      padding: 40pt 45pt;
+      width: 210mm;
+      margin: 0 auto;
+    }
+
+    /* Target Exact Visual Styling of Reference PDF */
+    .cv-header {
+      text-align: center;
+      margin-bottom: 8pt;
+    }
+
+    .cv-name {
+      font-size: 20pt;
+      font-weight: bold;
+      letter-spacing: 1.5pt;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 6pt;
+      line-height: 1.1;
+    }
+
+    .cv-contact {
+      font-size: 10pt;
+      color: #000000;
+      line-height: 1.45;
+      margin-bottom: 4pt;
+      word-spacing: 0.5pt;
+    }
+
+    .cv-contact span.sep {
+      margin: 0 4pt;
+      font-weight: normal;
+    }
+
+    .cv-linkedin {
+      font-size: 10.5pt;
+      color: #000000;
+      margin-bottom: 8pt;
+      display: block;
+      text-decoration: none;
+    }
+
+    .cv-divider {
+      border: none;
+      border-top: 2.5pt solid #000000;
+      margin-bottom: 12pt;
+    }
+
+    .cv-summary {
+      font-size: 9.8pt;
+      line-height: 1.35;
+      text-align: justify;
+      color: #000000;
+      margin-bottom: 10pt;
+    }
+
+    /* Skills Grid matching 3-column layout of template */
+    .cv-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4pt 10pt;
+      margin-bottom: 14pt;
+    }
+
+    .cv-skill-item {
+      font-size: 9.8pt;
+      display: flex;
+      align-items: flex-start;
+      line-height: 1.3;
+    }
+
+    .cv-bullet {
+      margin-right: 5pt;
+      font-size: 8pt;
+      line-height: 1.3;
+    }
+
+    .cv-section-title {
+      font-size: 13.5pt;
+      font-weight: bold;
+      letter-spacing: 0.8pt;
+      text-transform: uppercase;
+      color: #000000;
+      margin-top: 14pt;
+      margin-bottom: 10pt;
+      display: block;
+    }
+
+    /* Experience Styling */
+    .job-entry {
+      margin-bottom: 10pt;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 10.2pt;
+      margin-bottom: 3pt;
+    }
+
+    .job-title-company {
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .job-dates {
+      font-weight: normal;
+      text-transform: uppercase;
+      font-size: 9.5pt;
+      letter-spacing: 0.3pt;
+    }
+
+    .job-bullets {
+      list-style-type: none;
+      padding-left: 0;
+      margin-top: 3pt;
+    }
+
+    .job-bullets li {
+      position: relative;
+      padding-left: 14pt;
+      font-size: 9.6pt;
+      line-height: 1.32;
+      margin-bottom: 3.5pt;
+      text-align: justify;
+      color: #000000;
+    }
+
+    .job-bullets li::before {
+      content: "●";
+      position: absolute;
+      left: 2pt;
+      top: -0.5pt;
+      font-size: 7.5pt;
+    }
+
+    /* Education & Certifications Styling */
+    .edu-entry {
+      margin-bottom: 8pt;
+    }
+
+    .edu-degree {
+      font-size: 10.2pt;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .edu-dates {
+      font-size: 9.8pt;
+      margin-bottom: 2pt;
+    }
+
+    .edu-details {
+      font-size: 9.6pt;
+      line-height: 1.35;
+      color: #000000;
+    }
+
+    .cert-block {
+      font-size: 9.5pt;
+      line-height: 1.38;
+      margin-top: 6pt;
+      text-align: justify;
+    }
+
+    .cert-title {
+      font-weight: bold;
+    }
+
+    /* Publications Styling */
+    .pub-entry {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8pt;
+      font-size: 9.6pt;
+      line-height: 1.3;
+    }
+
+    .pub-main {
+      flex: 1;
+      padding-right: 15pt;
+    }
+
+    .pub-title {
+      font-weight: bold;
+    }
+
+    .pub-year {
+      font-weight: normal;
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        width: 100%;
+      }
+      @page {
+        size: A4;
+        margin: 12mm 15mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="cv-header">
+    <div class="cv-name">ALEXANDER WRIGHT</div>
+    <div class="cv-contact">
+      +61 412 893 741<span class="sep">|</span>
+      45 Macquarie Street, Sydney, New South Wales, Australia<span class="sep">|</span>
+      alexander.wright.dev@gmail.com
+    </div>
+    <a class="cv-linkedin" href="https://www.linkedin.com/in/alexanderwright-dev">https://www.linkedin.com/in/alexanderwright-dev /</a>
+  </div>
+
+  <hr class="cv-divider">
+
+  <!-- PROFILE / SUMMARY -->
+  <div class="cv-summary">
+    Versatile and results-driven Senior Software Engineer with advancing experience in full-stack web application development, cloud architecture, and distributed system optimization to drive enterprise value. Skilled in architecting scalable solutions, engineering RESTful services, aligning product objectives, and championing modern DevOps best practices to enhance user experience and accelerate delivery pipelines. Well-known for utilizing clean code principles and cutting-edge frontend and backend frameworks to deliver resilient, high-performance software systems.
+  </div>
+
+  <!-- SKILLS MATRIX (3 Columns) -->
+  <div class="cv-skills-grid">
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> Java</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> Python</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> JavaScript</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> React</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> Next.js</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> Node.js</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> SQL</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> PostgreSQL</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> Git &amp; GitHub</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> REST APIs</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> Docker</div>
+    <div class="cv-skill-item"><span class="cv-bullet">●</span> AWS</div>
+  </div>
+
+  <!-- 1. PROFESSIONAL EXPERIENCE (SWAPPED TO COME FIRST) -->
+  <div class="cv-section-title">PROFESSIONAL EXPERIENCE</div>
+
+  <div class="job-entry">
+    <div class="job-header">
+      <span class="job-title-company">NEXUS TECH SOLUTIONS | Lead Full-Stack Developer</span>
+      <span class="job-dates">DEC 2020 - PRESENT</span>
+    </div>
+    <ul class="job-bullets">
+      <li>Spearhead the development of a microservices backend using Node.js, Next.js, and PostgreSQL, handling over 1.2M daily API queries with 99.98% uptime across APAC client platforms.</li>
+      <li>Architect and deploy serverless cloud infrastructure on AWS (Lambda, ECS, S3, DynamoDB) via Docker containers, reducing operational overhead costs by 28% annually.</li>
+      <li>Drive 45% improvement in core application performance by implementing React server-side rendering, redis caching strategies, and optimizing complex SQL queries.</li>
+      <li>Implement automated CI/CD pipelines using GitHub Actions, enabling seamless zero-downtime deployments and increasing sprint feature release velocity by 40%.</li>
+      <li>Facilitate regular code reviews, technical mentorship, and security compliance audits across a cross-functional engineering team of 12 full-stack developers.</li>
+    </ul>
+  </div>
+
+  <div class="job-entry">
+    <div class="job-header">
+      <span class="job-title-company">SYDNEY DIGITAL LABS | Senior Software Engineer</span>
+      <span class="job-dates">NOV 2017 – NOV 2020</span>
+    </div>
+    <ul class="job-bullets">
+      <li>Engineered enterprise-grade SaaS web applications using Java Spring Boot and React, scaling system bandwidth for over 80 global commercial enterprise clients.</li>
+      <li>Implemented containerized microservices architectures using Docker and Kubernetes, reducing software defect counts by 35% across release builds.</li>
+      <li>Generated reusable open-source UI component libraries, accelerating frontend client project delivery turnaround times by 40%.</li>
+      <li>Advised fintech client teams on API security protocols (OAuth2, JWT, rate limiting) to ensure complete compliance with Australian banking security standards.</li>
+      <li>Executed end-to-end database migrations from legacy MySQL clusters to scalable AWS Aurora PostgreSQL instances without client service interruption.</li>
+    </ul>
+  </div>
+
+  <div class="job-entry">
+    <div class="job-header">
+      <span class="job-title-company">INNOVATE TECH PTY LTD | Software Developer</span>
+      <span class="job-dates">JAN 2014 – OCT 2017</span>
+    </div>
+    <ul class="job-bullets">
+      <li>Delivered high-quality enterprise code using Python (Django, FastAPI) and JavaScript to build data visualization dashboards for corporate analytics.</li>
+      <li>Implemented automated unit, integration, and end-to-end testing frameworks, increasing test coverage from 60% to 92% across main codebases.</li>
+      <li>Managed agile software development lifecycle iterations, delivering key technical milestones consistently within strict timeline and scope parameters.</li>
+      <li>Directed API integrations with third-party payment gateways and cloud services, ensuring reliable data synchronization across multi-tenant applications.</li>
+    </ul>
+  </div>
+
+  <!-- 2. EDUCATION | CERTIFICATIONS (SWAPPED TO COME SECOND) -->
+  <div class="cv-section-title">EDUCATION | CERTIFICATIONS</div>
+
+  <div class="edu-entry">
+    <div class="edu-degree">Bachelor of Science in Computer Science | University of Technology (Sydney, Australia)</div>
+    <div class="edu-dates">2010 – 2013</div>
+    <div class="edu-details">
+      <strong>Honors:</strong> First Class Honors, GPA: 3.85 / 4.00<br>
+      <strong>Relevant Coursework:</strong> Distributed Systems | Algorithms &amp; Data Structures | Database Engineering | Cloud Computing Architecture | Software Security
+    </div>
+  </div>
+
+  <div class="edu-entry" style="margin-top: 6pt;">
+    <div class="edu-degree">Sydney Technical High School, Advanced Mathematics &amp; Computing | Sydney, Australia</div>
+    <div class="edu-dates">2004 – 2009</div>
+  </div>
+
+  <div class="cert-block">
+    <span class="cert-title">Certifications:</span> AWS Certified Solutions Architect – Professional - Amazon Web Services (2022) | Certified Kubernetes Administrator (CKA) - Cloud Native Computing Foundation (2021) | Oracle Certified Professional: Java SE 17 Developer – Oracle (2019) | Professional Scrum Master I (PSM I) – Scrum.org (2018) | Meta Front-End Developer Professional Certificate – Meta (Credential ID AWS-DEV-8899-SYD)
+  </div>
+
+  <!-- 3. PUBLICATIONS (AFTER SWAPPED SECTIONS) -->
+  <div class="cv-section-title" style="margin-top: 14pt;">PUBLICATIONS</div>
+
+  <div class="pub-entry">
+    <div class="pub-main">
+      <div class="pub-title">CloudScale – Autonomous Microservice Auto-Scaling Architectures in Cloud Environments (2022)</div>
+      <div>Distributed Systems &amp; Cloud Computing Review in Australia</div>
+      <div>International Conference on Software Engineering &amp; Cloud Innovation (ICSECI-2022)</div>
+      <div>Proceedings of the 10th Annual Engineering Sessions (2022)</div>
+    </div>
+    <div class="pub-year">2022</div>
+  </div>
+
+  <div class="pub-entry">
+    <div class="pub-main">
+      <div class="pub-title">DataSync – Event-Driven Microservices with Kafka and PostgreSQL (2020)</div>
+      <div>Modern Software Engineering Practices in APAC</div>
+      <div>Australasian Software Engineering Conference (ASWEC-2020)</div>
+    </div>
+    <div class="pub-year">2020</div>
+  </div>
+
+  <div class="pub-entry">
+    <div class="pub-main">
+      <div class="pub-title">Optimizing Frontend Hydration Performance in Next.js Web Applications (2018)</div>
+      <div>Australasian Web Development &amp; Architecture Journal (AWDAJ-2018)</div>
+    </div>
+    <div class="pub-year">2018</div>
+  </div>
+
+</body>
+</html>

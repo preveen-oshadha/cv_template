@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic ATS CV Builder & Generator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Liberation+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+    :root {
+      --bg-color: #0f172a;
+      --panel-bg: #1e293b;
+      --card-bg: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --danger: #ef4444;
+      --border-color: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: #182238;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .brand span {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary { background-color: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background-color: #7dd3fc; }
+    
+    .btn-secondary { background-color: #334155; color: #f8fafc; }
+    .btn-secondary:hover { background-color: #475569; }
+
+    .btn-add {
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      width: 100%;
+      justify-content: center;
+      padding: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .btn-add:hover { background-color: rgba(56, 189, 248, 0.25); }
+
+    .btn-remove {
+      background-color: transparent;
+      color: #f87171;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+    }
+    .btn-remove:hover { background-color: rgba(239, 68, 68, 0.2); }
+
+    /* Layout Main Split View */
+    .main-container {
+      display: grid;
+      grid-template-columns: 500px 1fr;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Left Control Editor Pane */
+    .editor-pane {
+      background: #111827;
+      border-right: 1px solid var(--border-color);
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .section-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-box h2 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+
+    .item-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 0.65rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 55px;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .bullet-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+      align-items: center;
+    }
+
+    .bullet-row input {
+      flex: 1;
+    }
+
+    /* Right Preview Pane */
+    .preview-pane {
+      background: #475569;
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* CV Document Page Styling (Exact Reference PDF Structure) */
+    .cv-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      padding: 40pt 45pt;
+      font-family: "Liberation Sans", "Arial", sans-serif;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .cv-header {
+      text-align: center;
+      margin-bottom: 8pt;
+    }
+
+    .cv-name {
+      font-size: 20pt;
+      font-weight: bold;
+      letter-spacing: 1.5pt;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 6pt;
+      line-height: 1.1;
+    }
+
+    .cv-contact {
+      font-size: 10pt;
+      color: #000000;
+      line-height: 1.45;
+      margin-bottom: 4pt;
+    }
+
+    .cv-contact span.sep {
+      margin: 0 4pt;
+    }
+
+    .cv-linkedin {
+      font-size: 10.5pt;
+      color: #000000;
+      margin-bottom: 8pt;
+      display: block;
+      text-decoration: none;
+    }
+
+    .cv-divider {
+      border: none;
+      border-top: 2.5pt solid #000000;
+      margin-bottom: 12pt;
+    }
+
+    .cv-summary {
+      font-size: 9.8pt;
+      line-height: 1.35;
+      text-align: justify;
+      color: #000000;
+      margin-bottom: 10pt;
+    }
+
+    /* Skills Grid matching 3-column layout of template */
+    .cv-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4pt 10pt;
+      margin-bottom: 14pt;
+    }
+
+    .cv-skill-item {
+      font-size: 9.8pt;
+      display: flex;
+      align-items: flex-start;
+      line-height: 1.3;
+    }
+
+    .cv-bullet {
+      margin-right: 5pt;
+      font-size: 8pt;
+      line-height: 1.3;
+    }
+
+    .cv-section-title {
+      font-size: 13.5pt;
+      font-weight: bold;
+      letter-spacing: 0.8pt;
+      text-transform: uppercase;
+      color: #000000;
+      margin-top: 14pt;
+      margin-bottom: 10pt;
+      display: block;
+    }
+
+    /* Experience Styling */
+    .job-entry {
+      margin-bottom: 10pt;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 10.2pt;
+      margin-bottom: 3pt;
+    }
+
+    .job-title-company {
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .job-dates {
+      font-weight: normal;
+      text-transform: uppercase;
+      font-size: 9.5pt;
+      letter-spacing: 0.3pt;
+    }
+
+    .job-bullets {
+      list-style-type: none;
+      padding-left: 0;
+      margin-top: 3pt;
+    }
+
+    .job-bullets li {
+      position: relative;
+      padding-left: 14pt;
+      font-size: 9.6pt;
+      line-height: 1.32;
+      margin-bottom: 3.5pt;
+      text-align: justify;
+      color: #000000;
+    }
+
+    .job-bullets li::before {
+      content: "●";
+      position: absolute;
+      left: 2pt;
+      top: -0.5pt;
+      font-size: 7.5pt;
+    }
+
+    /* Education & Certifications Styling */
+    .edu-entry {
+      margin-bottom: 8pt;
+    }
+
+    .edu-degree {
+      font-size: 10.2pt;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .edu-dates {
+      font-size: 9.8pt;
+      margin-bottom: 2pt;
+    }
+
+    .edu-details {
+      font-size: 9.6pt;
+      line-height: 1.35;
+      color: #000000;
+    }
+
+    .cert-block {
+      font-size: 9.5pt;
+      line-height: 1.38;
+      margin-top: 6pt;
+      text-align: justify;
+    }
+
+    .cert-title {
+      font-weight: bold;
+    }
+
+    /* Publications Styling */
+    .pub-entry {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8pt;
+      font-size: 9.6pt;
+      line-height: 1.3;
+    }
+
+    .pub-main {
+      flex: 1;
+      padding-right: 15pt;
+    }
+
+    .pub-title {
+      font-weight: bold;
+    }
+
+    .pub-year {
+      font-weight: normal;
+      white-space: nowrap;
+    }
+
+    /* Gray Skeleton Placeholder Styling */
+    .skeleton-text {
+      background: #e2e8f0;
+      color: transparent !important;
+      border-radius: 3px;
+      user-select: none;
+      display: inline-block;
+    }
+    
+    .skeleton-block {
+      background: #cbd5e1;
+      border-radius: 4px;
+      height: 12px;
+      margin-bottom: 6px;
+      width: 100%;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, .editor-pane { display: none !important; }
+      .main-container { display: block; height: auto; }
+      .preview-pane { padding: 0; background: #fff; }
+      .cv-page { box-shadow: none; width: 100%; min-height: auto; padding: 0; margin: 0; }
+      @page { size: A4; margin: 12mm 15mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M14 2H6a2 2 2 0 0 0-2 2v16a2 2 2 0 0 0 2 2h12a2 2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      <h1>Dynamic ATS CV <span>Generator</span></h1>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="loadSkeletonPlaceholder()">Load Skeleton Placeholder</button>
+      <button class="btn btn-secondary" onclick="loadDefaultDummy()">Fill Sample Software Engineer Data</button>
+      <button class="btn btn-primary" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Export PDF
+      </button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    
+    <!-- LEFT EDITOR PANE WITH FULL ITEMIZABLE CONTROLS -->
+    <div class="editor-pane">
+
+      <!-- Personal Information -->
+      <div class="section-box">
+        <h2>Personal Information</h2>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g. ALEXANDER WRIGHT" oninput="renderCV()">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="input-phone" placeholder="e.g. +61 412 893 741" oninput="renderCV()">
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="input-address" placeholder="e.g. 45 Macquarie Street, Sydney, NSW, Australia" oninput="renderCV()">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="text" id="input-email" placeholder="e.g. alexander.wright.dev@gmail.com" oninput="renderCV()">
+        </div>
+        <div class="form-group">
+          <label>LinkedIn URL</label>
+          <input type="text" id="input-linkedin" placeholder="e.g. https://www.linkedin.com/in/alexanderwright-dev" oninput="renderCV()">
+        </div>
+      </div>
+
+      <!-- Professional Summary -->
+      <div class="section-box">
+        <h2>Professional Summary</h2>
+        <div class="form-group">
+          <textarea id="input-summary" placeholder="Enter professional bio summary..." oninput="renderCV()"></textarea>
+        </div>
+      </div>
+
+      <!-- Core Skills -->
+      <div class="section-box">
+        <h2>Key Skills (Comma Separated)</h2>
+        <div class="form-group">
+          <input type="text" id="input-skills" placeholder="Java, Python, React, Docker..." oninput="renderCV()">
+        </div>
+      </div>
+
+      <!-- 1. PROFESSIONAL EXPERIENCE (ITEMIZABLE) -->
+      <div class="section-box">
+        <h2>
+          1. Professional Experience
+        </h2>
+        <div id="exp-controls-list"></div>
+        <button class="btn btn-add" onclick="addExperienceItem()">+ Add Experience Item</button>
+      </div>
+
+      <!-- 2. EDUCATION & CERTIFICATIONS (ITEMIZABLE) -->
+      <div class="section-box">
+        <h2>
+          2. Education & Certifications
+        </h2>
+        <div id="edu-controls-list"></div>
+        <button class="btn btn-add" onclick="addEducationItem()">+ Add Degree / School Item</button>
+
+        <div style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+          <div class="form-group">
+            <label>Certifications (Single text block)</label>
+            <textarea id="input-certs" placeholder="AWS Certified Solutions Architect (2022) | Certified Kubernetes Administrator..." oninput="renderCV()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PUBLICATIONS (ITEMIZABLE) -->
+      <div class="section-box">
+        <h2>
+          3. Publications
+        </h2>
+        <div id="pub-controls-list"></div>
+        <button class="btn btn-add" onclick="addPublicationItem()">+ Add Publication Item</button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT ATS PREVIEW PANE -->
+    <div class="preview-pane">
+      <div class="cv-page" id="printable-cv">
+
+        <!-- HEADER -->
+        <div class="cv-header">
+          <div class="cv-name" id="cv-name"></div>
+          <div class="cv-contact" id="cv-contact"></div>
+          <a class="cv-linkedin" id="cv-linkedin" href="#"></a>
+        </div>
+
+        <hr class="cv-divider">
+
+        <!-- SUMMARY -->
+        <div class="cv-summary" id="cv-summary"></div>
+
+        <!-- SKILLS MATRIX -->
+        <div class="cv-skills-grid" id="cv-skills"></div>
+
+        <!-- 1. PROFESSIONAL EXPERIENCE (SWAPPED FIRST) -->
+        <div class="cv-section-title">PROFESSIONAL EXPERIENCE</div>
+        <div id="cv-experience"></div>
+
+        <!-- 2. EDUCATION | CERTIFICATIONS (SWAPPED SECOND) -->
+        <div class="cv-section-title" style="margin-top: 14pt;">EDUCATION | CERTIFICATIONS</div>
+        <div id="cv-education"></div>
+        <div class="cert-block" id="cv-certs"></div>
+
+        <!-- 3. PUBLICATIONS -->
+        <div class="cv-section-title" style="margin-top: 14pt;">PUBLICATIONS</div>
+        <div id="cv-publications"></div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // State management for dynamic lists
+    let state = {
+      personal: {
+        name: "",
+        phone: "",
+        address: "",
+        email: "",
+        linkedin: ""
+      },
+      summary: "",
+      skills: "",
+      experiences: [],
+      educations: [],
+      certifications: "",
+      publications: []
+    };
+
+    // Default Sample Data (Realistic Software Engineer)
+    const sampleData = {
+      personal: {
+        name: "ALEXANDER WRIGHT",
+        phone: "+61 412 893 741",
+        address: "45 Macquarie Street, Sydney, New South Wales, Australia",
+        email: "alexander.wright.dev@gmail.com",
+        linkedin: "https://www.linkedin.com/in/alexanderwright-dev /"
+      },
+      summary: "Versatile and results-driven Senior Software Engineer with advancing experience in full-stack web application development, cloud architecture, and distributed system optimization to drive enterprise value. Skilled in architecting scalable solutions, engineering RESTful services, aligning product objectives, and championing modern DevOps best practices to enhance user experience and accelerate delivery pipelines.",
+      skills: "Java, Python, JavaScript, React, Next.js, Node.js, SQL, PostgreSQL, Git & GitHub, REST APIs, Docker, AWS",
+      experiences: [
+        {
+          headerTitle: "NEXUS TECH SOLUTIONS | Lead Full-Stack Developer",
+          dates: "DEC 2020 - PRESENT",
+          bullets: [
+            "Spearhead the development of a microservices backend using Node.js, Next.js, and PostgreSQL, handling over 1.2M daily API queries with 99.98% uptime across APAC client platforms.",
+            "Architect and deploy serverless cloud infrastructure on AWS (Lambda, ECS, S3, DynamoDB) via Docker containers, reducing operational overhead costs by 28% annually.",
+            "Drive 45% improvement in core application performance by implementing React server-side rendering, redis caching strategies, and optimizing complex SQL queries.",
+            "Implement automated CI/CD pipelines using GitHub Actions, enabling seamless zero-downtime deployments and increasing sprint feature release velocity by 40%.",
+            "Facilitate regular code reviews, technical mentorship, and security compliance audits across a cross-functional engineering team of 12 full-stack developers."
+          ]
+        },
+        {
+          headerTitle: "SYDNEY DIGITAL LABS | Senior Software Engineer",
+          dates: "NOV 2017 – NOV 2020",
+          bullets: [
+            "Engineered enterprise-grade SaaS web applications using Java Spring Boot and React, scaling system bandwidth for over 80 global commercial enterprise clients.",
+            "Implemented containerized microservices architectures using Docker and Kubernetes, reducing software defect counts by 35% across release builds.",
+            "Generated reusable open-source UI component libraries, accelerating frontend client project delivery turnaround times by 40%.",
+            "Advised fintech client teams on API security protocols (OAuth2, JWT, rate limiting) to ensure complete compliance with Australian banking security standards."
+          ]
+        }
+      ],
+      educations: [
+        {
+          degree: "Bachelor of Science in Computer Science | University of Technology (Sydney, Australia)",
+          dates: "2010 – 2013",
+          details: "Honors: First Class Honors, GPA: 3.85 / 4.00\nRelevant Coursework: Distributed Systems | Algorithms & Data Structures | Database Engineering | Cloud Computing Architecture"
+        },
+        {
+          degree: "Sydney Technical High School, Advanced Mathematics & Computing | Sydney, Australia",
+          dates: "2004 – 2009",
+          details: ""
+        }
+      ],
+      certifications: "AWS Certified Solutions Architect – Professional - Amazon Web Services (2022) | Certified Kubernetes Administrator (CKA) - Cloud Native Computing Foundation (2021) | Oracle Certified Professional: Java SE 17 Developer – Oracle (2019) | Professional Scrum Master I (PSM I) – Scrum.org (2018)",
+      publications: [
+        {
+          title: "CloudScale – Autonomous Microservice Auto-Scaling Architectures in Cloud Environments (2022)",
+          publisher: "Distributed Systems & Cloud Computing Review in Australia",
+          conference: "International Conference on Software Engineering & Cloud Innovation (ICSECI-2022)",
+          year: "2022"
+        },
+        {
+          title: "DataSync – Event-Driven Microservices with Kafka and PostgreSQL (2020)",
+          publisher: "Modern Software Engineering Practices in APAC",
+          conference: "Australasian Software Engineering Conference (ASWEC-2020)",
+          year: "2020"
+        }
+      ]
+    };
+
+    // Load Default Sample Software Engineer Data
+    function loadDefaultDummy() {
+      state = JSON.parse(JSON.stringify(sampleData));
+      syncFormFromState();
+      renderCV();
+    }
+
+    // Load Gray Skeleton Placeholder mode
+    function loadSkeletonPlaceholder() {
+      state = {
+        personal: {
+          name: "",
+          phone: "",
+          address: "",
+          email: "",
+          linkedin: ""
+        },
+        summary: "",
+        skills: "",
+        experiences: [
+          { headerTitle: "", dates: "", bullets: ["", "", ""] }
+        ],
+        educations: [
+          { degree: "", dates: "", details: "" }
+        ],
+        certifications: "",
+        publications: [
+          { title: "", publisher: "", conference: "", year: "" }
+        ]
+      };
+      syncFormFromState();
+      renderCV();
+    }
+
+    function syncFormFromState() {
+      document.getElementById('input-name').value = state.personal.name;
+      document.getElementById('input-phone').value = state.personal.phone;
+      document.getElementById('input-address').value = state.personal.address;
+      document.getElementById('input-email').value = state.personal.email;
+      document.getElementById('input-linkedin').value = state.personal.linkedin;
+      document.getElementById('input-summary').value = state.summary;
+      document.getElementById('input-skills').value = state.skills;
+      document.getElementById('input-certs').value = state.certifications;
+
+      renderExperienceControls();
+      renderEducationControls();
+      renderPublicationControls();
+    }
+
+    /* Experience Dynamic Form Item Handlers */
+    function renderExperienceControls() {
+      const container = document.getElementById('exp-controls-list');
+      container.innerHTML = '';
+      state.experiences.forEach((exp, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        
+        let bulletsHtml = exp.bullets.map((b, bIdx) => `
+          <div class="bullet-row">
+            <input type="text" value="${escapeHtml(b)}" placeholder="Bullet point description..." oninput="updateExpBullet(${idx}, ${bIdx}, this.value)">
+            <button class="btn btn-remove" onclick="removeExpBullet(${idx}, ${bIdx})">✕</button>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="item-card-header">
+            <span>Experience Entry #${idx + 1}</span>
+            <button class="btn btn-remove" onclick="removeExperienceItem(${idx})">Remove Item</button>
+          </div>
+          <div class="form-group">
+            <label>Company & Job Title Header</label>
+            <input type="text" value="${escapeHtml(exp.headerTitle)}" placeholder="COMPANY NAME | Job Title" oninput="state.experiences[${idx}].headerTitle = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Dates / Duration</label>
+            <input type="text" value="${escapeHtml(exp.dates)}" placeholder="DEC 2020 - PRESENT" oninput="state.experiences[${idx}].dates = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Responsibilities & Achievements (Bullet Points)</label>
+            ${bulletsHtml}
+            <button class="btn btn-add" style="font-size: 0.75rem; padding: 0.35rem;" onclick="addExpBullet(${idx})">+ Add Bullet Point</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addExperienceItem() {
+      state.experiences.push({ headerTitle: "", dates: "", bullets: [""] });
+      renderExperienceControls();
+      renderCV();
+    }
+
+    function removeExperienceItem(idx) {
+      state.experiences.splice(idx, 1);
+      renderExperienceControls();
+      renderCV();
+    }
+
+    function addExpBullet(expIdx) {
+      state.experiences[expIdx].bullets.push("");
+      renderExperienceControls();
+      renderCV();
+    }
+
+    function removeExpBullet(expIdx, bIdx) {
+      state.experiences[expIdx].bullets.splice(bIdx, 1);
+      renderExperienceControls();
+      renderCV();
+    }
+
+    function updateExpBullet(expIdx, bIdx, val) {
+      state.experiences[expIdx].bullets[bIdx] = val;
+      renderCV();
+    }
+
+    /* Education Dynamic Form Item Handlers */
+    function renderEducationControls() {
+      const container = document.getElementById('edu-controls-list');
+      container.innerHTML = '';
+      state.educations.forEach((edu, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-card-header">
+            <span>Education Entry #${idx + 1}</span>
+            <button class="btn btn-remove" onclick="removeEducationItem(${idx})">Remove Item</button>
+          </div>
+          <div class="form-group">
+            <label>Degree / Qualification & School</label>
+            <input type="text" value="${escapeHtml(edu.degree)}" placeholder="Bachelor of Science... | University Name" oninput="state.educations[${idx}].degree = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Year Range</label>
+            <input type="text" value="${escapeHtml(edu.dates)}" placeholder="2010 – 2013" oninput="state.educations[${idx}].dates = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Details / Honors / Coursework</label>
+            <textarea placeholder="Honors, Relevant Coursework..." oninput="state.educations[${idx}].details = this.value; renderCV();">${escapeHtml(edu.details)}</textarea>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addEducationItem() {
+      state.educations.push({ degree: "", dates: "", details: "" });
+      renderEducationControls();
+      renderCV();
+    }
+
+    function removeEducationItem(idx) {
+      state.educations.splice(idx, 1);
+      renderEducationControls();
+      renderCV();
+    }
+
+    /* Publication Dynamic Form Item Handlers */
+    function renderPublicationControls() {
+      const container = document.getElementById('pub-controls-list');
+      container.innerHTML = '';
+      state.publications.forEach((pub, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-card-header">
+            <span>Publication Item #${idx + 1}</span>
+            <button class="btn btn-remove" onclick="removePublicationItem(${idx})">Remove Item</button>
+          </div>
+          <div class="form-group">
+            <label>Paper Title</label>
+            <input type="text" value="${escapeHtml(pub.title)}" placeholder="Paper title (2022)" oninput="state.publications[${idx}].title = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Publisher / Journal</label>
+            <input type="text" value="${escapeHtml(pub.publisher)}" placeholder="Journal name" oninput="state.publications[${idx}].publisher = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Conference / Proceedings</label>
+            <input type="text" value="${escapeHtml(pub.conference)}" placeholder="Conference details" oninput="state.publications[${idx}].conference = this.value; renderCV();">
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="text" value="${escapeHtml(pub.year)}" placeholder="2022" oninput="state.publications[${idx}].year = this.value; renderCV();">
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addPublicationItem() {
+      state.publications.push({ title: "", publisher: "", conference: "", year: "" });
+      renderPublicationControls();
+      renderCV();
+    }
+
+    function removePublicationItem(idx) {
+      state.publications.splice(idx, 1);
+      renderPublicationControls();
+      renderCV();
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* RENDER ATS CV PAGE PREVIEW */
+    function renderCV() {
+      // Sync basic input fields into state
+      state.personal.name = document.getElementById('input-name').value;
+      state.personal.phone = document.getElementById('input-phone').value;
+      state.personal.address = document.getElementById('input-address').value;
+      state.personal.email = document.getElementById('input-email').value;
+      state.personal.linkedin = document.getElementById('input-linkedin').value;
+      state.summary = document.getElementById('input-summary').value;
+      state.skills = document.getElementById('input-skills').value;
+      state.certifications = document.getElementById('input-certs').value;
+
+      // 1. Header Render
+      const nameEl = document.getElementById('cv-name');
+      if (state.personal.name.trim()) {
+        nameEl.innerText = state.personal.name.toUpperCase();
+        nameEl.classList.remove('skeleton-text');
+      } else {
+        nameEl.innerText = "YOUR FULL NAME HERE";
+        nameEl.classList.add('skeleton-text');
+      }
+
+      const contactEl = document.getElementById('cv-contact');
+      const contactParts = [];
+      if (state.personal.phone.trim()) contactParts.push(state.personal.phone);
+      if (state.personal.address.trim()) contactParts.push(state.personal.address);
+      if (state.personal.email.trim()) contactParts.push(state.personal.email);
+      
+      if (contactParts.length > 0) {
+        contactEl.innerHTML = contactParts.join('<span class="sep">|</span>');
+        contactEl.classList.remove('skeleton-text');
+      } else {
+        contactEl.innerHTML = '+61 000 000 000 <span class="sep">|</span> 123 Street Name, City, Country <span class="sep">|</span> email@example.com';
+        contactEl.classList.add('skeleton-text');
+      }
+
+      const linkedinEl = document.getElementById('cv-linkedin');
+      if (state.personal.linkedin.trim()) {
+        linkedinEl.innerText = state.personal.linkedin;
+        linkedinEl.href = state.personal.linkedin.startsWith('http') ? state.personal.linkedin : 'https://' + state.personal.linkedin;
+        linkedinEl.classList.remove('skeleton-text');
+      } else {
+        linkedinEl.innerText = 'https://www.linkedin.com/in/your-profile /';
+        linkedinEl.classList.add('skeleton-text');
+      }
+
+      // 2. Summary Render
+      const summaryEl = document.getElementById('cv-summary');
+      if (state.summary.trim()) {
+        summaryEl.innerText = state.summary;
+        summaryEl.classList.remove('skeleton-text');
+      } else {
+        summaryEl.innerText = "Professional profile bio summary description placeholder text rendering here to maintain layout visual structure.";
+        summaryEl.classList.add('skeleton-text');
+      }
+
+      // 3. Skills Matrix Render (3 Columns)
+      const skillsContainer = document.getElementById('cv-skills');
+      skillsContainer.innerHTML = '';
+      const skillList = state.skills.split(',').map(s => s.trim()).filter(Boolean);
+      if (skillList.length > 0) {
+        skillList.forEach(s => {
+          const item = document.createElement('div');
+          item.className = 'cv-skill-item';
+          item.innerHTML = `<span class="cv-bullet">●</span> ${escapeHtml(s)}`;
+          skillsContainer.appendChild(item);
+        });
+      } else {
+        for(let i=0; i<9; i++) {
+          const item = document.createElement('div');
+          item.className = 'cv-skill-item';
+          item.innerHTML = `<span class="cv-bullet">●</span> <span class="skeleton-text">Skill Name ${i+1}</span>`;
+          skillsContainer.appendChild(item);
+        }
+      }
+
+      // 4. Professional Experience Render (SWAPPED FIRST)
+      const expContainer = document.getElementById('cv-experience');
+      expContainer.innerHTML = '';
+      if (state.experiences.length > 0) {
+        state.experiences.forEach(exp => {
+          const div = document.createElement('div');
+          div.className = 'job-entry';
+          
+          let bulletsHtml = exp.bullets.map(b => {
+            if (b.trim()) {
+              return `<li>${escapeHtml(b)}</li>`;
+            } else {
+              return `<li><span class="skeleton-text">Detailed achievement bullet point description line skeleton placeholder...</span></li>`;
+            }
+          }).join('');
+
+          div.innerHTML = `
+            <div class="job-header">
+              <span class="job-title-company ${exp.headerTitle ? '' : 'skeleton-text'}">${exp.headerTitle ? escapeHtml(exp.headerTitle) : 'COMPANY NAME | Job Title Placeholder'}</span>
+              <span class="job-dates ${exp.dates ? '' : 'skeleton-text'}">${exp.dates ? escapeHtml(exp.dates) : 'START DATE - END DATE'}</span>
+            </div>
+            <ul class="job-bullets">
+              ${bulletsHtml}
+            </ul>
+          `;
+          expContainer.appendChild(div);
+        });
+      }
+
+      // 5. Education & Certifications Render (SWAPPED SECOND)
+      const eduContainer = document.getElementById('cv-education');
+      eduContainer.innerHTML = '';
+      if (state.educations.length > 0) {
+        state.educations.forEach(edu => {
+          const div = document.createElement('div');
+          div.className = 'edu-entry';
+          
+          const detailsFormatted = edu.details ? escapeHtml(edu.details).replace(/\n/g, '<br>') : '';
+
+          div.innerHTML = `
+            <div class="edu-degree ${edu.degree ? '' : 'skeleton-text'}">${edu.degree ? escapeHtml(edu.degree) : 'Degree Qualification | University Name'}</div>
+            <div class="edu-dates ${edu.dates ? '' : 'skeleton-text'}">${edu.dates ? escapeHtml(edu.dates) : '2015 – 2019'}</div>
+            ${detailsFormatted ? `<div class="edu-details">${detailsFormatted}</div>` : ''}
+          `;
+          eduContainer.appendChild(div);
+        });
+      }
+
+      const certsEl = document.getElementById('cv-certs');
+      if (state.certifications.trim()) {
+        certsEl.innerHTML = `<span class="cert-title">Certifications:</span> ${escapeHtml(state.certifications)}`;
+        certsEl.classList.remove('skeleton-text');
+      } else {
+        certsEl.innerHTML = `<span class="cert-title">Certifications:</span> <span class="skeleton-text">Certification Title (Year) | Certification Name - Issuer (Year)</span>`;
+      }
+
+      // 6. Publications Render
+      const pubContainer = document.getElementById('cv-publications');
+      pubContainer.innerHTML = '';
+      if (state.publications.length > 0) {
+        state.publications.forEach(pub => {
+          const div = document.createElement('div');
+          div.className = 'pub-entry';
+          div.innerHTML = `
+            <div class="pub-main">
+              <div class="pub-title ${pub.title ? '' : 'skeleton-text'}">${pub.title ? escapeHtml(pub.title) : 'Publication Paper Title Placeholder (2022)'}</div>
+              <div class="${pub.publisher ? '' : 'skeleton-text'}">${pub.publisher ? escapeHtml(pub.publisher) : 'Publisher & Journal Name'}</div>
+              ${pub.conference ? `<div>${escapeHtml(pub.conference)}</div>` : ''}
+            </div>
+            <div class="pub-year ${pub.year ? '' : 'skeleton-text'}">${pub.year ? escapeHtml(pub.year) : '2022'}</div>
+          `;
+          pubContainer.appendChild(div);
+        });
+      }
+    }
+
+    // Initialize Page with Default Dummy Data
+    window.onload = () => {
+      loadDefaultDummy();
+    };
+  </script>
+
+</body>
+</html>
